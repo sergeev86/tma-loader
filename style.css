@@ -37,3 +37,8 @@ footer{padding:20px 0}
 a{color:#006c61}
 [hidden]{display:none!important}
 @media(max-width:900px){#workspace{grid-template-columns:1fr}section{padding:16px}.intro{margin:20px 0}header small{display:none}}
+
+td:nth-child(2){white-space:normal;min-width:170px;overflow-wrap:anywhere;font-weight:600}
+td small{display:block;font-weight:400;font-size:13px}
+#cart label{overflow-wrap:anywhere}
+#cart input{flex-shrink:0}

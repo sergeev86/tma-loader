@@ -1,5 +1,12 @@
 'use strict';
 const byId = id => document.getElementById(id);
+// Учебные артикулы сохраняют исходный формат обмена с 1С.
+const products = new Map([
+  ['DEMO-01', {title: 'Наггетсы «Из печи»', pack: 'Вязанка · 250 г'}],
+  ['DEMO-02', {title: 'Наггетсы «С индейкой»', pack: 'Вязанка · 250 г'}],
+  ['DEMO-03', {title: 'Бульмени с говядиной и свининой', pack: 'Горячая штучка · 700 г'}],
+  ['DEMO-04', {title: 'Колбаса «Филейная»', pack: 'Особый рецепт · 500 г'}]
+]);
 let plan;
 let rows;
 let amounts;
@@ -35,17 +42,26 @@ function showMonth() {
   byId('counts').textContent = 'Акций: ' + new Set(rows.map(r => r.name)).size + '   ·   Артикулов: ' + rows.length;
   byId('rows').replaceChildren();
   byId('cart').replaceChildren();
-  rows.forEach(({name, sku, threshold, rate}, i) => {
+  // В пробном заказе покажем, как два товара вместе достигают порога.
+  const second = rows.findIndex((row, i) => i > 0 && row.name === rows[0].name);
+  amounts.set(rows[0].sku, rows[0].threshold);
+  if (second > 0 && rows[0].threshold > 1) {
+    amounts.set(rows[0].sku, rows[0].threshold - 1);
+    amounts.set(rows[second].sku, 1);
+  }
+  rows.forEach(({name, sku, threshold, rate}) => {
     const tr = document.createElement('tr');
-    for (const value of [name, sku, threshold, rate + '%']) tr.append(cell('td', value));
+    const product = products.get(sku);
+    const item = cell('td', product?.title || sku);
+    if (product) item.append(cell('small', product.pack + ' · ' + sku));
+    tr.append(cell('td', name), item, cell('td', threshold), cell('td', rate + '%'));
     byId('rows').append(tr);
-    const label = cell('label', sku + ' · шт.');
+    const label = cell('label', product?.title || sku);
     const input = document.createElement('input');
     input.type = 'number';
     input.min = 0;
     input.max = 999999;
-    input.value = i === 0 ? threshold : 0;
-    amounts.set(sku, input.valueAsNumber);
+    input.value = amounts.get(sku) ?? 0;
     input.oninput = () => {
       amounts.set(sku, input.valueAsNumber);
       updateDiscounts();
@@ -102,13 +118,13 @@ byId('save').onclick = () => {
 };
 
 const demo = `Месяц;Акция;Артикул;Порог, шт;Скидка, %
-2027-01;Молочная группа;DEMO-01;4;20
-2027-01;Молочная группа;DEMO-02;4;20
-2027-01;Замороженные продукты;DEMO-03;5;10
-2027-01;Бакалея;DEMO-04;6;12
-2027-02;Молочная группа;DEMO-01;4;15
-2027-02;Молочная группа;DEMO-02;4;15
-2027-02;Замороженные продукты;DEMO-03;6;12
-2027-02;Бакалея;DEMO-04;5;10`;
-byId('sample').onclick = () => load(demo, 'Демонстрационные данные · demo.csv');
+2027-01;Наггетсы;DEMO-01;4;20
+2027-01;Наггетсы;DEMO-02;4;20
+2027-01;Бульмени;DEMO-03;5;10
+2027-01;Колбаса;DEMO-04;6;12
+2027-02;Наггетсы;DEMO-01;4;15
+2027-02;Наггетсы;DEMO-02;4;15
+2027-02;Бульмени;DEMO-03;6;12
+2027-02;Колбаса;DEMO-04;5;10`;
+byId('sample').onclick = () => load(demo, 'Демо · Условия акций и артикулы учебные');
 byId('sample').click();
