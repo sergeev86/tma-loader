@@ -4,7 +4,7 @@ const header = 'Месяц;Акция;Артикул;Порог, шт;Скидк
 
 function parsePlan(text) {
   const lines = text.replace(/^\uFEFF/, '').split(/\r\n?|\n/);
-  if (lines.shift() !== header) throw Error('Строка 1. Проверьте заголовки и кодировку UTF-8 по образцу demo.csv.');
+  if (lines.shift() !== header) throw Error('Строка 1. Проверьте заголовки и кодировку UTF-8 по образцу plan.csv.');
   const months = new Map();
   const errors = [];
   lines.forEach((line, i) => {

@@ -1,11 +1,10 @@
 'use strict';
 const byId = id => document.getElementById(id);
-// Учебные артикулы сохраняют исходный формат обмена с 1С.
 const products = new Map([
-  ['DEMO-01', {title: 'Наггетсы «Из печи»', pack: 'Вязанка · 250 г'}],
-  ['DEMO-02', {title: 'Наггетсы «С индейкой»', pack: 'Вязанка · 250 г'}],
-  ['DEMO-03', {title: 'Бульмени с говядиной и свининой', pack: 'Горячая штучка · 700 г'}],
-  ['DEMO-04', {title: 'Колбаса «Филейная»', pack: 'Особый рецепт · 500 г'}]
+  ['NG-PECH-250', {title: 'Наггетсы «Из печи»', pack: 'Вязанка · 250 г'}],
+  ['NG-IND-250', {title: 'Наггетсы «С индейкой»', pack: 'Вязанка · 250 г'}],
+  ['BL-GS-700', {title: 'Бульмени с говядиной и свининой', pack: 'Горячая штучка · 700 г'}],
+  ['KL-FIL-500', {title: 'Колбаса «Филейная»', pack: 'Особый рецепт · 500 г'}]
 ]);
 let plan;
 let rows;
@@ -72,7 +71,8 @@ function showMonth() {
   updateDiscounts();
 }
 
-function load(text, filename) {
+function load(text, filename = '') {
+  byId('source').hidden = !filename;
   byId('source').textContent = filename;
   byId('workspace').hidden = true;
   byId('alert').hidden = true;
@@ -105,6 +105,7 @@ byId('file').onchange = async event => {
   } catch (err) {
     byId('workspace').hidden = true;
     byId('alert').hidden = false;
+    byId('source').hidden = false;
     byId('source').textContent = file.name;
     byId('alert').textContent = err instanceof TypeError ? 'Сохраните CSV в кодировке UTF-8.' : err.message;
   }
@@ -117,14 +118,14 @@ byId('save').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 };
 
-const demo = `Месяц;Акция;Артикул;Порог, шт;Скидка, %
-2027-01;Наггетсы;DEMO-01;4;20
-2027-01;Наггетсы;DEMO-02;4;20
-2027-01;Бульмени;DEMO-03;5;10
-2027-01;Колбаса;DEMO-04;6;12
-2027-02;Наггетсы;DEMO-01;4;15
-2027-02;Наггетсы;DEMO-02;4;15
-2027-02;Бульмени;DEMO-03;6;12
-2027-02;Колбаса;DEMO-04;5;10`;
-byId('sample').onclick = () => load(demo, 'Демо · Условия акций и артикулы учебные');
-byId('sample').click();
+const initialPlan = `Месяц;Акция;Артикул;Порог, шт;Скидка, %
+2027-01;Наггетсы;NG-PECH-250;4;20
+2027-01;Наггетсы;NG-IND-250;4;20
+2027-01;Бульмени;BL-GS-700;5;10
+2027-01;Колбаса;KL-FIL-500;6;12
+2027-02;Наггетсы;NG-PECH-250;4;15
+2027-02;Наггетсы;NG-IND-250;4;15
+2027-02;Бульмени;BL-GS-700;6;12
+2027-02;Колбаса;KL-FIL-500;5;10`;
+byId('reset').onclick = () => load(initialPlan);
+load(initialPlan);

@@ -6,8 +6,8 @@
 <link rel="stylesheet" href="style.css">
 <header><div class="wrap bar"><strong><b>Т</b> ТМА <span>/</span> Промоплан</strong><small>Локально на устройстве</small></div></header>
 <main class="wrap">
-<div class="bar intro"><div><h1>Проверка акций</h1><p id="source">Демонстрационные данные</p></div>
-<div class="buttons"><button id="sample">Демо</button><button id="upload" class="primary">Загрузить CSV ↑</button><input id="file" type="file" accept=".csv" hidden></div></div>
+<div class="bar intro"><div><h1>Проверка акций</h1><p id="source" hidden></p></div>
+<div class="buttons"><button id="reset">Сбросить</button><button id="upload" class="primary">Загрузить CSV ↑</button><input id="file" type="file" accept=".csv" hidden></div></div>
 <section id="alert" role="alert" hidden></section>
 <div id="workspace">
 <section>
@@ -23,7 +23,7 @@
 <div id="result" aria-live="polite"></div>
 </section>
 </div>
-<footer>Шаблон UTF-8 · разделитель «;»　<a href="demo.csv" download>Скачать пример</a>　<a href="error.csv" download>Пример с ошибками</a></footer>
+<footer>Шаблон UTF-8 · разделитель «;»　<a href="plan.csv" download>Скачать шаблон</a>　<a href="error.csv" download>Пример с ошибками</a></footer>
 </main>
 <script src="rules.js"></script>
 <script src="app.js"></script>

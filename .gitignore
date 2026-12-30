@@ -1,7 +1,7 @@
 __pycache__/
 .DS_Store
 *.csv
-!demo.csv
+!plan.csv
 !error.csv
 *.xlsx
 *.epf
